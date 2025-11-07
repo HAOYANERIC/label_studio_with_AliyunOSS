@@ -1,0 +1,56 @@
+version: "3.8"
+
+services:
+  # PostgreSQL 数据库
+  postgres:
+    image: postgres:14
+    container_name: label-studio-postgres
+    environment:
+      POSTGRES_DB: labelstudio
+      POSTGRES_USER: labelstudio
+      POSTGRES_PASSWORD: YOUR_POSTGRES_PASSWORD  # 请修改为安全的密码
+    volumes:
+      - ./postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - label-studio-net
+
+  # Label Studio 主应用
+  label-studio:
+    image: heartexlabs/label-studio:latest
+    container_name: label-studio-app
+    environment:
+      - DJANGO_DB=default
+      - POSTGRE_NAME=labelstudio
+      - POSTGRE_USER=labelstudio
+      - POSTGRE_PASSWORD=YOUR_POSTGRES_PASSWORD  # 请修改为与上面相同的密码
+      - POSTGRE_PORT=5432
+      - POSTGRE_HOST=postgres
+      - LABEL_STUDIO_HOST=http://YOUR_SERVER_IP  # 请修改为你的服务器 IP
+      # OSS/S3 配置：使用虚拟托管样式访问阿里云 OSS
+      - AWS_S3_ADDRESSING_STYLE=virtual
+    volumes:
+      - ./label-studio-data:/label-studio/data
+    depends_on:
+      - postgres
+    restart: unless-stopped
+    networks:
+      - label-studio-net
+
+  # Nginx 反向代理
+  nginx:
+    image: nginx:latest
+    container_name: label-studio-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx-conf/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - label-studio
+    restart: unless-stopped
+    networks:
+      - label-studio-net
+
+networks:
+  label-studio-net:
+    driver: bridge
