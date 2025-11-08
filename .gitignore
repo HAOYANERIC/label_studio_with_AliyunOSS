@@ -1,0 +1,47 @@
+# 数据目录 - 包含生产数据
+postgres-data/
+label-studio-data/
+
+# 敏感配置文件
+*.env
+.env.*
+secrets/
+credentials/
+
+# 日志文件
+*.log
+logs/
+
+# 临时文件
+*.tmp
+*.temp
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# 备份文件
+*.bak
+*.backup
+*~
+
+# OSS 相关敏感信息（如果有单独的配置文件）
+oss_config.json
+aliyun_credentials.json
+
+# Docker 卷数据
+volumes/
+
+# 用户上传的数据
+uploads/
+media/
+
