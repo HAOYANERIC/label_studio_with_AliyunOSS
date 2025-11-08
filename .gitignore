@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# 敏感配置文件（不上传真实配置）
+# config.py 已被替换为模板，但为了安全还是添加到 gitignore
+# config.py
+
+# 日志文件
+*.log
+process_all.log
+parquet_processor.log
+
+# 临时文件
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# 测试文件
+test_*.png
+test_*.jpg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 临时下载目录
+/tmp/
+temp/
+downloads/
+
+# OSS 相关临时文件
+*.parquet.tmp
+
